@@ -149,20 +149,49 @@ jobs:
               fi
             fi
             echo ""
-            echo "### Changes in this fork (not in upstream)"
+            # Fork changes are listed as a delta against the previous
+            # personal release, so commits already documented in an
+            # earlier Release's notes are not repeated here. The
+            # previous personal tag is the newest `v*-personal` tag
+            # (other than the one being published) reachable from HEAD.
+            PREV_PERSONAL_TAG=""
+            for tag in $(git tag --list 'v*-personal' --merged HEAD --sort=-v:refname); do
+              if [ "$tag" != "$RELEASE_TAG" ]; then
+                PREV_PERSONAL_TAG="$tag"
+                break
+              fi
+            done
+            if [ -n "$PREV_PERSONAL_TAG" ]; then
+              echo "### Changes in this fork since $PREV_PERSONAL_TAG (not in upstream)"
+            else
+              echo "### Changes in this fork (not in upstream)"
+            fi
             echo ""
             FORK_COMMITS=""
+            UPSTREAM_FETCHED=false
             if git fetch --no-tags https://github.com/TeamNewPipe/NewPipe.git dev:refs/remotes/upstream/dev >/dev/null 2>&1; then
-              FORK_COMMITS="$(git log --no-merges --format='- %s (%h)' refs/remotes/upstream/dev..HEAD)"
+              UPSTREAM_FETCHED=true
             fi
-            if [ -z "$FORK_COMMITS" ]; then
+            if [ "$UPSTREAM_FETCHED" = true ]; then
+              if [ -n "$PREV_PERSONAL_TAG" ]; then
+                # New fork commits only: exclude everything reachable
+                # from upstream/dev and from the previous personal tag.
+                FORK_COMMITS="$(git log --no-merges --format='- %s (%h)' HEAD --not refs/remotes/upstream/dev "$PREV_PERSONAL_TAG")"
+              else
+                FORK_COMMITS="$(git log --no-merges --format='- %s (%h)' refs/remotes/upstream/dev..HEAD)"
+              fi
+            elif [ -n "$PREV_PERSONAL_TAG" ]; then
+              FORK_COMMITS="$(git log --no-merges --format='- %s (%h)' "$PREV_PERSONAL_TAG..HEAD" 2>/dev/null || true)"
+            else
               FORK_COMMITS="$(git log --no-merges --format='- %s (%h)' "v$VERSION_NAME..HEAD" 2>/dev/null || true)"
             fi
             if [ -n "$FORK_COMMITS" ]; then
               echo "$FORK_COMMITS"
+            elif [ -n "$PREV_PERSONAL_TAG" ]; then
+              echo "- No new fork changes since $PREV_PERSONAL_TAG."
             else
               echo "- No fork-only commits found (clean upstream build, or upstream base unavailable)."
-            fi
+           fi
           } > release-notes.md
 
       - name: Upload APK artifact
