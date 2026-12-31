@@ -264,6 +264,14 @@
             app:singleLineTitle="false"
             app:iconSpaceReserved="false" />
 
+        <Preference
+            android:enabled="false"
+            android:key="@string/sponsorblock_stats_key"
+            android:summary="@string/sponsorblock_stats_summary_format"
+            android:title="@string/sponsorblock_stats_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
         <EditTextPreference
             android:defaultValue="@string/sponsorblock_server_address_default_value"
             android:dependency="@string/sponsorblock_enabled_key"

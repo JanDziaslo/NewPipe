@@ -2042,6 +2042,8 @@ public final class Player implements PlaybackListener, Listener {
         }
         // Direct ExoPlayer seek (not seekTo()) so it is not treated as manual.
         simpleExoPlayer.seekTo(skip.getTargetMs());
+        SponsorBlockPreferences.recordSkips(context, skip.getSegments().size(),
+                skip.getSavedMs());
         if (!audioPlayerSelected()) {
             Toast.makeText(context, context.getString(R.string.sponsorblock_skipped_format,
                     context.getString(SponsorBlockPreferences.categoryTitleRes(

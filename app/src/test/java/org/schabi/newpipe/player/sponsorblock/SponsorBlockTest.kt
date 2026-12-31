@@ -299,6 +299,32 @@ class SponsorBlockTest {
     }
 
     @Test
+    fun skip_reportsSavedTimeFromTriggerPosition() {
+        val controller = controllerWith(segment("a", 10_000, 30_000))
+        val skip = controller.getSkipTarget(15_000, 200_000)
+        assertEquals(15_000L, skip?.savedMs)
+    }
+
+    @Test
+    fun overlappingSkip_reportsSavedTimeAcrossWholeChain() {
+        val controller = controllerWith(
+            segment("a", 10_000, 30_000),
+            segment("b", 25_000, 45_000, SponsorCategory.SELF_PROMO)
+        )
+        val skip = controller.getSkipTarget(12_000, 200_000)
+        assertEquals(45_000L, skip?.targetMs)
+        assertEquals(33_000L, skip?.savedMs)
+        assertEquals(2, skip?.segments?.size)
+    }
+
+    @Test
+    fun manualSeekIntoSegment_doesNotCountAsSaved() {
+        val controller = controllerWith(segment("a", 10_000, 30_000))
+        controller.onManualSeek(20_000)
+        assertNull(controller.getSkipTarget(21_000, 200_000))
+    }
+
+    @Test
     fun newVideoResetsSkipHistory() {
         val controller = controllerWith(segment("a", 10_000, 30_000))
         assertEquals(30_000L, controller.getSkipTarget(15_000, 200_000)?.targetMs)
