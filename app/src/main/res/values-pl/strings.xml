@@ -862,4 +862,29 @@
     <string name="channel_tab_podcasts">Podcasty</string>
     <string name="channel_tab_courses">Kursy</string>
     <string name="kao_dialog_warning">Google zaczęło wymuszać nowy wymóg weryfikacji programistów androidowych, co utrudnia instalację NewPipe w Brazylii, Indonezji, Singapurze i Tajlandii, a jego globalne wdrożenie jest planowane na 2027 r.\n\nJeśli wymóg ten nie ulegnie zmianie, NewPipe może stać się trudniejszy lub niemożliwy do instalowania na certyfikowanych urządzeniach z Androidem w najbliższej przyszłości.</string>
+    <!-- SponsorBlock -->
+    <string name="settings_category_sponsorblock_title">SponsorBlock</string>
+    <string name="sponsorblock_enabled_title">Włącz SponsorBlocka</string>
+    <string name="sponsorblock_enabled_summary">Automatycznie pomijaj sponsoring, intra i inne oznaczone fragmenty w filmach z YouTube</string>
+    <string name="sponsorblock_server_address_title">Serwer SponsorBlock</string>
+    <string name="sponsorblock_server_address_summary">Serwer, z którego pobierane są fragmenty do pomijania</string>
+    <string name="sponsorblock_show_markers_title">Pokazuj oznaczenia fragmentów</string>
+    <string name="sponsorblock_show_markers_summary">Podświetlaj fragmenty SponsorBlocka na pasku postępu</string>
+    <string name="sponsorblock_category_sponsor_title">Sponsor</string>
+    <string name="sponsorblock_category_selfpromo_title">Autopromocja</string>
+    <string name="sponsorblock_category_interaction_title">Interakcja</string>
+    <string name="sponsorblock_category_intro_title">Intro</string>
+    <string name="sponsorblock_category_outro_title">Outro</string>
+    <string name="sponsorblock_category_music_offtopic_title">Sekcja muzyczna spoza tematu</string>
+    <string name="sponsorblock_category_preview_title">Zapowiedź / streszczenie</string>
+    <string name="sponsorblock_category_upcoming_title">Zapowiedź nadchodzącego</string>
+    <string name="sponsorblock_category_exclusive_access_title">Ekskluzywny dostęp</string>
+    <string name="sponsorblock_category_poi_highlight_title">Kluczowy moment</string>
+    <string name="sponsorblock_skipped_format">Pominięto: %1$s</string>
+    <string name="sponsorblock_privacy_dialog_title">Prywatność SponsorBlocka</string>
+    <string name="sponsorblock_privacy_dialog_message">SponsorBlock może znaleźć fragmenty do pomijania tylko wtedy, gdy wie, jakie filmy oglądasz. Gdy SponsorBlock jest włączony, NewPipe wysyła prefiks hasza ID filmu do serwera SponsorBlock (domyślnie https://sponsor.ajay.app), bez Twojego konta NewPipe ani innych danych osobowych. Zobacz politykę prywatności SponsorBlocka: https://wiki.sponsor.ajay.app/w/Privacy_Policy</string>
+    <string name="sponsorblock_privacy_understood">Rozumiem</string>
+    <string name="sponsorblock_invalid_server_toast">Nieprawidłowy adres serwera. Obsługiwane są tylko adresy HTTPS.</string>
+    <string name="sponsorblock_stats_title">Pominięte fragmenty</string>
+    <string name="sponsorblock_stats_summary_format">Pominięto %1$d fragmentów · zaoszczędzono %2$s</string>
 </resources>

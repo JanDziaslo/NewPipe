@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
+import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
 
 import com.google.android.material.snackbar.Snackbar;
@@ -50,6 +51,9 @@ public class VideoAudioSettingsFragment extends BasePreferenceFragment {
                             .show();
 
                 }
+            } else if (getString(R.string.sponsorblock_skipped_count_key).equals(key)
+                    || getString(R.string.sponsorblock_saved_time_ms_key).equals(key)) {
+                updateSponsorBlockStatsSummary();
             } else if (getString(R.string.use_inexact_seek_key).equals(key)) {
                 updateSeekOptions();
             } else if (getString(R.string.show_higher_resolutions_key).equals(key)) {
@@ -85,6 +89,19 @@ public class VideoAudioSettingsFragment extends BasePreferenceFragment {
             serverPreference.setText(normalized);
             return false;
         });
+        updateSponsorBlockStatsSummary();
+    }
+
+    private void updateSponsorBlockStatsSummary() {
+        final Preference statsPreference =
+                findPreference(getString(R.string.sponsorblock_stats_key));
+        if (statsPreference == null || getContext() == null) {
+            return;
+        }
+        final int count = SponsorBlockPreferences.skippedCount(requireContext());
+        final long savedSeconds = SponsorBlockPreferences.savedTimeMs(requireContext()) / 1000;
+        statsPreference.setSummary(getString(R.string.sponsorblock_stats_summary_format,
+                count, DateUtils.formatElapsedTime(savedSeconds)));
     }
 
     private void showSponsorBlockPrivacyDialog(final SwitchPreferenceCompat enabledPreference) {

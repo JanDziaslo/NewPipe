@@ -173,6 +173,8 @@
     <string name="sponsorblock_privacy_dialog_message">SponsorBlock can only find skip segments if it knows which videos you watch. When SponsorBlock is enabled, NewPipe sends a hash prefix of the video ID to the SponsorBlock server (https://sponsor.ajay.app by default), without your NewPipe account or other personal data. See SponsorBlock\'s privacy policy at https://wiki.sponsor.ajay.app/w/Privacy_Policy</string>
     <string name="sponsorblock_privacy_understood">I understand</string>
     <string name="sponsorblock_invalid_server_toast">Invalid server address. Only HTTPS URLs are supported.</string>
+    <string name="sponsorblock_stats_title">Skipped segments</string>
+    <string name="sponsorblock_stats_summary_format">%1$d segments skipped · %2$s saved</string>
     <string name="settings_category_video_audio_title">Video and audio</string>
     <string name="settings_category_history_title">History and cache</string>
     <string name="settings_category_appearance_title">Appearance</string>

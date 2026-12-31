@@ -52,6 +52,39 @@ object SponsorBlockPreferences {
             .toSet()
     }
 
+    /** Total number of SponsorBlock segments auto-skipped in this install. */
+    @JvmStatic
+    fun skippedCount(context: Context): Int = prefs(context).getInt(context.getString(R.string.sponsorblock_skipped_count_key), 0)
+
+    /** Total playback time (ms) saved by auto-skipping segments. */
+    @JvmStatic
+    fun savedTimeMs(context: Context): Long = prefs(context).getLong(context.getString(R.string.sponsorblock_saved_time_ms_key), 0L)
+
+    /** Records an auto-skip: [count] skipped segments saving [savedMs] ms. */
+    @JvmStatic
+    fun recordSkips(context: Context, count: Int, savedMs: Long) {
+        if (count <= 0 && savedMs <= 0) {
+            return
+        }
+        val preferences = prefs(context)
+        preferences.edit()
+            .putInt(
+                context.getString(R.string.sponsorblock_skipped_count_key),
+                preferences.getInt(
+                    context.getString(R.string.sponsorblock_skipped_count_key),
+                    0
+                ) + count
+            )
+            .putLong(
+                context.getString(R.string.sponsorblock_saved_time_ms_key),
+                preferences.getLong(
+                    context.getString(R.string.sponsorblock_saved_time_ms_key),
+                    0L
+                ) + savedMs
+            )
+            .apply()
+    }
+
     @JvmStatic
     fun isPrivacyAcknowledged(context: Context): Boolean = prefs(context).getBoolean(
         context.getString(R.string.sponsorblock_privacy_acknowledged_key),

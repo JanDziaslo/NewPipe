@@ -1531,6 +1531,9 @@
     <string name="sponsorblock_server_address_default_value">https://sponsor.ajay.app</string>
     <string name="sponsorblock_show_markers_key">sponsorblock_show_markers</string>
     <string name="sponsorblock_privacy_acknowledged_key">sponsorblock_privacy_acknowledged</string>
+    <string name="sponsorblock_stats_key">sponsorblock_stats</string>
+    <string name="sponsorblock_skipped_count_key">sponsorblock_skipped_count</string>
+    <string name="sponsorblock_saved_time_ms_key">sponsorblock_saved_time_ms</string>
     <string name="sponsorblock_category_sponsor_key">sponsorblock_category_sponsor</string>
     <string name="sponsorblock_category_selfpromo_key">sponsorblock_category_selfpromo</string>
     <string name="sponsorblock_category_interaction_key">sponsorblock_category_interaction</string>

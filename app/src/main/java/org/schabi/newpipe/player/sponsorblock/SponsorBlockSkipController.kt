@@ -7,10 +7,13 @@ package org.schabi.newpipe.player.sponsorblock
 /**
  * Result of a skip decision: seek to [targetMs]; all segments in [segments]
  * (overlapping chain merged into one skip) are considered skipped.
+ * [savedMs] is the playback time jumped over (target minus the position at
+ * which the skip triggered), used for the skipped-segments statistics.
  */
 data class SponsorBlockSkip(
     val targetMs: Long,
-    val segments: List<SponsorSegment>
+    val segments: List<SponsorSegment>,
+    val savedMs: Long = 0L
 ) {
     /** Category of the first (earliest) skipped segment, used for user feedback. */
     val category: SponsorCategory get() = segments.first().category
@@ -124,6 +127,10 @@ class SponsorBlockSkipController {
 
         val sortedMerged = merged.sortedBy { it.startMs }
         sortedMerged.forEach { skippedUuids.add(it.uuid) }
-        return SponsorBlockSkip(targetMs = targetMs, segments = sortedMerged)
+        return SponsorBlockSkip(
+            targetMs = targetMs,
+            segments = sortedMerged,
+            savedMs = targetMs - positionMs
+        )
     }
 }
